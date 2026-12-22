@@ -8,7 +8,7 @@ page=$(cd "$(dirname "$1")" && pwd)/$(basename "$1"); mkdir -p "$2/parts"; out=$
 [ -s "$out/plan.json" ] || node record.cjs plan "$page" > "$out/plan.json"
 N=$(node -p "require('$out/plan.json').frames"); L=${PIECE:-480}; echo "$N frames"
 [ -s "$out/sound.wav" ] || node sound.cjs "$page" "$N" "$out/sound.wav" & s=$!
-for ((a = 0; a < N; a += L)); do b=$((a + L < N ? a + L : N)); f=$(printf '%s/parts/%06d.mp4' "$out" $a); [ -s "$f" ] || echo "$a $b $f"; done | xargs -P "$jobs" -L 1 node record.cjs film "$page"
+for ((a = 0; a < N; a += L)); do b=$((a + L < N ? a + L : N)); f=$(printf '%s/parts/%06d.mp4' "$out" $a); [ -s "$f" ] || echo "$a $b $f"; done | xargs -r -P "$jobs" -L 1 node record.cjs film "$page"
 wait $s || { echo "The sound was not made, see above. Run this again: the pieces are kept." >&2; exit 1; }
 for f in "$out"/parts/??????.mp4; do echo "file '$f'"; done > "$out/list.txt"
 node -e "const p=require('$out/plan.json'),s=p.slides.filter((x,i,a)=>!i||a[i-1].id!==x.id),ms=f=>Math.round(f*1000/60);console.log(';FFMETADATA1\ntitle='+s[0].title);s.forEach((x,i)=>console.log('[CHAPTER]\nTIMEBASE=1/1000\nSTART='+ms(x.from)+'\nEND='+ms(i+1<s.length?s[i+1].from:p.frames)+'\ntitle='+x.title.replace(/[=;#\\\\\\\\]/g,' ')))" > "$out/chapters.txt"

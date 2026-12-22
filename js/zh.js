@@ -18,7 +18,7 @@ self.WORDS = {
    a number with what it counts, and no clause sends its last one or two characters to the next line alone.
    An invisible mark (U+200B) stands wherever a line may end, so the text stays in one piece and a screen reader reads whole sentences. */
 if (self.Intl && Intl.Segmenter) {
-  const words = new Intl.Segmenter('zh', { granularity: 'word' }), han = /^\p{Script=Han}+$/u, whole = /(整个宇宙|计算机核验|物理规律|要我们命的病|训练一次|上一次)/;
+  const words = new Intl.Segmenter('zh', { granularity: 'word' }), han = /^\p{Script=Han}+$/u, whole = /(整个宇宙|计算机核验|物理规律|要我们命的病|训练一次|上一次的一半|上一次|数据中心|智能爆炸|一百万千瓦电的)/;
   const back = /^(?:的是|过的|[的了着过得里上些个们人家员室机量值核])$/, count = /^[每另这那哪]?[一二两三四五六七八九十百千万亿几多]+$/;
   const shut = /^[\s，。、：；！？）」』》】〕…—.,:;!?)%-]/, open = /[\s（「『《【〔(-]$/, cjk = /[\p{Script=Han}，。、：；！？」』）》]/u; // no line starts with the first or ends with the second, and Latin words are left to the browser
   const phrases = text => {
@@ -31,7 +31,7 @@ if (self.Intl && Intl.Segmenter) {
     for (let i = out.length; i-- > 1;) if (han.test(out[i]) && han.test(out[i - 1]) && !/^[\p{Script=Han}\s]/u.test(out[i + 1] || '') && out[i].length < (i > out.length - 3 ? 5 : 2)) out.splice(i - 1, 2, out[i - 1] + out[i]);
     return out;
   };
-  const cut = t => t.split(whole).flatMap((x, i) => i % 2 ? [x] : phrases(x)).filter(Boolean).map((s, i, all) => (i && !shut.test(s) && !open.test(all[i - 1]) && cjk.test(all[i - 1].slice(-1) + s[0]) ? '\u200b' : '') + s).join('').replace(/([A-Za-z]-)(?=\d)/g, '$1\u2060'); // and GPT-6 stays in one piece
+  const cut = t => t.split(whole).flatMap((x, i) => i % 2 ? [x] : phrases(x)).filter(Boolean).map((s, i, all) => (i && !shut.test(s) && !open.test(all[i - 1]) && cjk.test(all[i - 1].slice(-1) + s[0]) ? '\u200b' : '') + s).join('').replace(/([A-Za-z]-)(?=\d)/g, '$1\u2060').replace(/ (?=的)/g, '\u00a0'); // and GPT-6 stays in one piece, and no line starts with 的
   for (const p of document.querySelectorAll('.b p, .gates p, .rows span, .src')) {
     p.style.cssText += ';word-break:keep-all;overflow-wrap:anywhere'; const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); while (walk.nextNode()) walk.currentNode.data = cut(walk.currentNode.data);
   }

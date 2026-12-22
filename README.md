@@ -10,7 +10,7 @@
 
 ## Keys · 按键
 
-| | |
+| Key · 键 | What it does · 作用 |
 |---|---|
 | Space, → | next · 往下走 |
 | ← | back · 往回走 |

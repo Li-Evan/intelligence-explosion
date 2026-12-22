@@ -18,7 +18,7 @@ blockquote { line-height: 1.4; max-width: none; text-indent: -.5em; }
 .gates h3 { font-size: calc(var(--u) * 2.5); line-height: 1.15; }
 .small { font-size: max(13px, calc(var(--u) * 1.12)); }
 .pin { font-size: max(13px, calc(var(--u) * 1.08)); line-height: 1.36; }
-#hud { font-size: max(13px, calc(var(--u) * 1)); line-height: 1.4; }
+#hud { font-size: max(13px, calc(var(--u) * 1)); line-height: 1.4; } #src { word-break: keep-all; overflow-wrap: anywhere; }
 .knob .range em, .knob small { font-size: max(13px, calc(var(--u) * 1.04)); } .fuse li { font-size: max(13px, calc(var(--u) * 1.12)); font-variation-settings: "wdth" 88, "wght" 700; text-shadow: 0 0 3px #fff1bd, 0 0 3px #fff1bd, 0 0 6px #fff1bd; } #rule em { font-size: max(13px, calc(var(--u) * .9)); }
 .gates p { font-size: max(13px, calc(var(--u) * 1.14)); }
 #notes { line-height: 1.75; } #notes li { line-height: 1.68; }
@@ -30,10 +30,12 @@ blockquote { line-height: 1.4; max-width: none; text-indent: -.5em; }
 @media (min-aspect-ratio: 1/1) { #s-brains h2 span, #s-models h2 span, #s-horizon h2 span { display: inline; } #s-brains .b p { max-width: 44em; } }
 @media (min-aspect-ratio: 1/1) and (min-height: 461px) { #s-ledger h2 span { display: inline; } #s-ledger .b p { max-width: 44em; } }
 @media (max-aspect-ratio: 1/1) { .gates > div { grid-template-columns: 4em minmax(0, 1fr); } .gates p { text-wrap: wrap; } }
-@media (max-height: 560px) and (min-aspect-ratio: 1/1) { #s-tape h2 span:nth-child(-n+2) { display: inline; } #s-tape .b p { max-width: 38em; } #s-robots h2 { --fs: 8.2 !important; } #s-century .b.top p { max-width: none !important; } }
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) { #s-tape h2 span:nth-child(-n+2) { display: inline; } #s-tape .b p { max-width: 38em; } #s-robots h2 { --fs: 8.2 !important; } #s-sun h2 { --fs: 7 !important; } #s-century .b.top p { max-width: none !important; } }
 @media (max-height: 460px) and (min-aspect-ratio: 1/1) and (max-width: 740px) { #s-curve .b p { max-width: 19em; } #s-ledger .b p { max-width: 22em; } } /* a small phone on its side: clear of the curve, and of the orange coin */
 @media (min-aspect-ratio: 1/1) and (min-height: 561px) { .gates h3 { font-size: calc(var(--u) * 2.2); } }
 @media (min-aspect-ratio: 5/3) and (min-height: 561px) { .gates { bottom: calc(var(--hud) - var(--u) * .5); } }
-@media (max-height: 560px) and (min-aspect-ratio: 1/1) { #s-century h2 { --fs: 7.2 !important; } #s-century .b.top p[data-step="1"] { max-width: 18.5em !important; line-height: 1.4; } #s-curve .knob { margin-top: calc(var(--u) * 3.2); } }
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) { #s-century h2 { --fs: 7.2 !important; } #s-century .b.top p[data-until] { max-width: 14.5em !important; line-height: 1.4; } #s-curve .knob { margin-top: calc(var(--u) * 3.2); } }
 @media (min-aspect-ratio: 1/1) { #s-century .pin[data-pin="century 0"][data-until] { --ax: -50% !important; } }
 @media (max-aspect-ratio: 1/1) { #s-models .pin.tick[data-pin$="1e6"] > i { transform: translate(0, 4px); } #s-river .b p { text-align: left; } }
+@media (max-height: 460px) and (min-aspect-ratio: 1/1) { #s-pore h2 { --fs: 7 !important; } #s-pore h2 span { display: inline; } #s-earth h2 { --fs: 5.8 !important; } } /* two full slides on a small phone on its side */
+@media (max-aspect-ratio: 1/1), (max-height: 560px) { #s-river .pin.lead::after { display: none; } } /* there the pointer would be two pixels long and look like dirt */
