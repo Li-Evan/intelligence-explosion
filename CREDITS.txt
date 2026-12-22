@@ -1,0 +1,52 @@
+The intelligence explosion, a presentation in 28 slides
+Facts are dated 22 December 2026. Sources for every number are in the notes of each slide (press N).
+Made with Claude, an AI by Anthropic, and published at https://li-evan.github.io. It is independent work: nobody named in it, Anthropic included, has reviewed, sponsored or endorsed it.
+
+
+Data drawn on the slides
+
+  AI models and training compute   Epoch AI, "Data on AI models", https://epoch.ai/data/ai-models, accessed 22 December 2026, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changed: only the 550 notable models with a known date and training compute are kept, both are turned into chart positions, and record holders are marked.
+  Length of task                   METR. Up to April 2024: https://metr.org/time-horizons/, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. From May 2024: the pooled estimates in its update of 20 November 2026, https://metr.org/blog/2026-11-20-q4-2026-capability-update/. Changed: times and dates are turned into chart positions, the two series share one chart, and the trend line was fitted for this deck, not by METR.
+  Code written by AI               Measured from the picture of Figure 4 in Anthropic, "How AI is changing AI research", 21 December 2026, https://www.anthropic.com/research/ai-changing-ai-research. The daily values are approximate and were not supplied by Anthropic.
+  Money for safety and capability  AISafety.fund, retrieved 22 December 2026, https://aisafety.fund/, CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/. Changed: four of its central estimates for 2026 are used, the three for safety are added up, and the split is turned into points. Reuse data/share.js on the same terms: credit, no commercial use, share alike.
+  Cell-nucleus gate                Protein Data Bank entries 7R5J and 7R5K, CC0, from Mosalaganti et al. 2022, https://www.rcsb.org/structure/7R5J and https://www.rcsb.org/structure/7R5K
+  Brain surface                    fsaverage5, the average of 40 people's scans, from FreeSurfer, The General Hospital Corporation, Boston, by way of nilearn. Modified: data/brain.js is not the original surface but 65,536 points sampled from it, with rounded positions, normals and fold depth. It is under the FreeSurfer Software License; the terms are in data/FreeSurfer-LICENSE.txt.
+  City lights                      NASA Black Marble, not under copyright in the United States, https://science.nasa.gov/earth/earth-observatory/earth-at-night/. The imagery came through NASA's Global Imagery Browse Services (GIBS), part of its Earth Science Data and Information System (ESDIS).
+  Coastlines                       Natural Earth 1:50m, public domain, https://www.naturalearthdata.com
+
+  The galaxy, cells, nerve cells, server hall, robot arm, swarm, flock and eye are computed, not photographed.
+  tools/build_data.py and tools/build_tables.py turn the raw files into the small ones in data/.
+
+
+Typefaces
+
+  Anybody, by Tyler Finck, cut down to Latin letters, digits and signs.
+  Deck Han (fonts/Han.woff2, on the Chinese page), a modified version of Noto Sans SC, copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. tools/build_han.py keeps only the characters the page uses and adds a width axis; the font has a new name.
+  Both are under the SIL Open Font License 1.1. The copyright notices and the licence are in fonts/OFL.txt.
+
+
+Code
+
+  Everything runs in the browser with WebGL2 and no libraries. Four small functions are not original. In js/engine.js: simplex noise and the hash hs(), both under the licence below, and the hash pcg(), after Melissa O'Neill's PCG as used by Mark Jarzynski and Marc Olano in "Hash Functions for GPU Rendering", 2020. In js/shapes.js: the random numbers rng(), Tommy Ettinger's mulberry32, public domain.
+
+  Copyright (C) 2011 by Ashima Arts (Simplex noise)
+  Copyright (C) 2011-2016 by Stefan Gustavson (Classic noise and others)
+  Copyright (c) 2014 David Hoskins (Hash without Sine)
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  THE SOFTWARE.
